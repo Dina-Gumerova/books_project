@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+<section class="col-md-5">
+<h2>Новый рецепт</h2>
+<form method="post">
+{% csrf_token %}{{ form.as_p }}
+<button class="btn btn-success">Добавить</button>
+</form>
+<hr>
+<h2>Загрузка из XML</h2>
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}{{ upload.as_p }}
+<button class="btn btn-outline-success" name="action" value="upload">Загрузить</button>
+<a class="ms-2" href="{% url 'example' %}">Скачать пример</a>
+</form>
+</section>
+<section class="col-md-7">
+<h2>Все рецепты</h2>
+{% include "rows.html" %}
+</section>
+</div>
+{% endblock %}

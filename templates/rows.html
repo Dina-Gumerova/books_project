@@ -1,0 +1,9 @@
+{% if skipped %}<p class="text-danger">Пропущено повреждённых файлов — {{ skipped }}</p>{% endif %}
+{% for row in rows %}
+<article class="border-top py-3">
+<h3>{{ row.title }} <small class="text-secondary">{{ row.minutes }} мин</small></h3>
+<p><b>Ингредиенты</b><br>{{ row.ingredients|linebreaksbr }}</p>
+<p><b>Приготовление</b><br>{{ row.steps|linebreaksbr }}</p>
+<a href="{% url 'download' row.filename %}">Скачать XML</a>
+</article>
+{% empty %}<p class="text-secondary">Рецептов пока нет.</p>{% endfor %}
