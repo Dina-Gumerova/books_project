@@ -1,0 +1,9 @@
+.container {max-width: 1000px}
+h1 {font-size: 1.8rem}
+h2 {font-size: 1.3rem; margin-bottom: 1rem}
+h3 {font-size: 1.15rem}
+small {font-size: .9rem; font-weight: normal}
+article {overflow-wrap: anywhere}
+label {margin-bottom: .25rem}
+a {color: #196148}
+.errorlist {color: #ab2131; padding-left: 1.2rem}
