@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Изменить рецепт</h2>
+<form method="post" class="col-md-7">{% csrf_token %}{{ form.as_p }}
+<button class="btn btn-success">Сохранить</button>
+<a class="ms-2" href="{% url 'index' %}?source=db">Отмена</a>
+</form>
+{% endblock %}

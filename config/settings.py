@@ -58,3 +58,4 @@ DATABASES = {"default": {
 INSTALLED_APPS += ["recipes"]
 XML_DIR = BASE_DIR / "data" / "xml"
 FILE_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024
+STATIC_ROOT.mkdir(exist_ok=True)

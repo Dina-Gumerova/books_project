@@ -4,6 +4,12 @@
 <h3>{{ row.title }} <small class="text-secondary">{{ row.minutes }} мин</small></h3>
 <p><b>Ингредиенты</b><br>{{ row.ingredients|linebreaksbr }}</p>
 <p><b>Приготовление</b><br>{{ row.steps|linebreaksbr }}</p>
-<a href="{% url 'download' row.filename %}">Скачать XML</a>
+{% if source == 'db' %}
+<form method="post" action="{% url 'delete' row.pk %}" class="delete">
+{% csrf_token %}
+<a href="{% url 'edit' row.pk %}">Изменить</a>
+<button class="btn btn-link text-danger">Удалить</button>
+</form>
+{% else %}<a href="{% url 'download' row.filename %}">Скачать XML</a>{% endif %}
 </article>
-{% empty %}<p class="text-secondary">Рецептов пока нет.</p>{% endfor %}
+{% empty %}<p class="text-secondary">{% if q %}Ничего не найдено.{% else %}Рецептов пока нет.{% endif %}</p>{% endfor %}

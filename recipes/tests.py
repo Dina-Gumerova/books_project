@@ -42,3 +42,32 @@ class XmlTests(TestCase):
         page = self.client.post("/", dict(DATA, minutes=-1))
         self.assertIn("minutes", page.context["form"].errors)
         self.assertFalse(list(self.folder.iterdir()))
+
+
+class DatabaseTests(TestCase):
+    def test_create_search_edit_delete(self):
+        from .models import Recipe
+        self.client.post("/?source=db", DATA)
+        record = Recipe.objects.get()
+        for term in ("сУп", "ОВОЩИ", "варить"):
+            self.assertContains(self.client.get("/search/", {"source": "db", "q": term}), "Суп")
+        self.assertNotContains(self.client.get("/search/?source=db&q=zzz"), "Суп")
+        url = f"/edit/{record.pk}/"
+        self.assertContains(self.client.get(url), "Суп")
+        self.client.post(url, dict(DATA, minutes=0))
+        record.refresh_from_db()
+        self.assertEqual(record.minutes, 20)
+        self.client.post(url, dict(DATA, title="Борщ"))
+        self.assertContains(self.client.get("/?source=db"), "Борщ")
+        self.assertEqual(self.client.get(f"/delete/{record.pk}/").status_code, 405)
+        self.client.post(f"/delete/{record.pk}/")
+        self.assertFalse(Recipe.objects.exists())
+
+    def test_duplicates(self):
+        from .models import Recipe
+        with tempfile.TemporaryDirectory() as tmp, self.settings(XML_DIR=Path(tmp)):
+            for url in ("/", "/?source=db"):
+                self.client.post(url, DATA)
+                self.assertContains(self.client.post(url, dict(DATA, title="  сУП ")), "уже есть")
+            self.assertEqual(Recipe.objects.count(), 1)
+            self.assertEqual(len(xml_store.read_all()[0]), 1)

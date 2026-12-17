@@ -1,5 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
+<nav class="mb-4 d-flex gap-2 align-items-center" aria-label="Где хранить рецепты">
+<span>Хранилище</span>
+<a class="btn btn-sm btn-{% if source != 'xml' %}outline-{% endif %}success" href="?source=xml">XML</a>
+<a class="btn btn-sm btn-{% if source != 'db' %}outline-{% endif %}success" href="?source=db">База данных</a>
+</nav>
 <div class="row g-4">
 <section class="col-md-5">
 <h2>Новый рецепт</h2>
@@ -17,7 +22,13 @@
 </section>
 <section class="col-md-7">
 <h2>Все рецепты</h2>
-{% include "rows.html" %}
+<form id="search" class="d-flex gap-2 mb-3">
+<input type="hidden" name="source" value="{{ source }}">
+<input class="form-control" name="q" value="{{ q }}" type="search" maxlength="150" aria-label="Поиск" placeholder="Название, ингредиенты или приготовление">
+<button class="btn btn-outline-success">Найти</button>
+</form>
+<div id="results" aria-live="polite">{% include "rows.html" %}</div>
 </section>
 </div>
+{% load static %}<script defer src="{% static 'search.js' %}"></script>
 {% endblock %}
