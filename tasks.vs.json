@@ -1,0 +1,15 @@
+{
+  "version": "0.2.1",
+  "tasks": [
+    {
+      "taskLabel": "Открыть сайт",
+      "taskName": "Открыть сайт",
+      "appliesTo": "manage.py",
+      "type": "default",
+      "command": "python.exe",
+      "args": [
+        "\"${workspaceRoot}\\start.py\""
+      ]
+    }
+  ]
+}
