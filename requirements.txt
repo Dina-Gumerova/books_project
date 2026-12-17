@@ -3,3 +3,4 @@ whitenoise==6.12.0
 waitress==3.0.2
 defusedxml==0.7.1
 tzdata==2026.6
+psycopg[binary]==3.3.10

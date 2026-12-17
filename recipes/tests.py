@@ -71,3 +71,26 @@ class DatabaseTests(TestCase):
                 self.assertContains(self.client.post(url, dict(DATA, title="  сУП ")), "уже есть")
             self.assertEqual(Recipe.objects.count(), 1)
             self.assertEqual(len(xml_store.read_all()[0]), 1)
+
+
+class ImportTests(TestCase):
+    def test_import_twice(self):
+        import sqlite3
+        from contextlib import closing
+        from django.core.management import call_command, CommandError
+        from .models import Recipe
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "old.sqlite3"
+            with closing(sqlite3.connect(file)) as db:
+                db.execute("CREATE TABLE recipes_recipe (id, title, minutes, ingredients, steps)")
+                db.execute("INSERT INTO recipes_recipe VALUES (1, ?, ?, ?, ?)", tuple(DATA.values()))
+                db.execute("INSERT INTO recipes_recipe VALUES (2, 'Ошибка', 0, 'a', 'b')")
+                db.commit()
+                with self.assertRaises(CommandError):
+                    call_command("import_sqlite", str(file))
+                self.assertEqual(Recipe.objects.count(), 0)
+                db.execute("DELETE FROM recipes_recipe WHERE id = 2")
+                db.commit()
+            for _ in range(2):
+                call_command("import_sqlite", str(file))
+            self.assertEqual(Recipe.objects.get().title, DATA["title"])

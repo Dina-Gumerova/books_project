@@ -59,3 +59,16 @@ INSTALLED_APPS += ["recipes"]
 XML_DIR = BASE_DIR / "data" / "xml"
 FILE_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024
 STATIC_ROOT.mkdir(exist_ok=True)
+if os.getenv("POSTGRES_HOST"):
+    DATABASES["default"] = {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.environ["POSTGRES_DB"],
+        "USER": os.environ["POSTGRES_USER"],
+        "PASSWORD": os.environ["POSTGRES_PASSWORD"],
+        "HOST": os.environ["POSTGRES_HOST"],
+        "PORT": os.getenv("POSTGRES_PORT", "5432"),
+    }
+if os.getenv("HTTPS_ONLY") == "1":
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 3600

@@ -1,0 +1,14 @@
+.git
+.venv
+.vs
+.env*
+.local
+*.sqlite3*
+**/__pycache__
+.coverage*
+data
+staticfiles
+legacy
+*.zip
+*.log
+htmlcov
